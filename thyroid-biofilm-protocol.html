@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thyroid + Biofilm Protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --ink: #1a1612;
+    --ink-soft: #6b6156;
+    --ink-muted: #9e9488;
+    --border: #e0d8cc;
+    --accent-am: #c4633a;
+    --accent-am-bg: #fdf3ee;
+    --accent-lunch: #8b7a2f;
+    --accent-lunch-bg: #faf8ee;
+    --accent-dinner: #2e6b5e;
+    --accent-dinner-bg: #eef7f4;
+    --accent-bed: #4a5a8a;
+    --accent-bed-bg: #eff1f7;
+    --accent-drink: #7a5a6a;
+    --accent-drink-bg: #f7f0f4;
+    --accent-device: #6b5a2e;
+    --accent-device-bg: #f7f4eb;
+    --accent-ferment: #5a6b3e;
+    --accent-ferment-bg: #f2f5ec;
+    --shadow: 0 1px 3px rgba(26,22,18,0.06), 0 6px 16px rgba(26,22,18,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 2.8rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  header .subtitle {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  header .philosophy {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-title:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  /* ── TIME BLOCKS ── */
+  .time-block {
+    margin-bottom: 1.5rem;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .time-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .time-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .time-block--am .time-icon { background: var(--accent-am-bg); }
+  .time-block--lunch .time-icon { background: var(--accent-lunch-bg); }
+  .time-block--dinner .time-icon { background: var(--accent-dinner-bg); }
+  .time-block--bed .time-icon { background: var(--accent-bed-bg); }
+  .time-block--drink .time-icon { background: var(--accent-drink-bg); }
+  .time-block--device .time-icon { background: var(--accent-device-bg); }
+  .time-block--ferment .time-icon { background: var(--accent-ferment-bg); }
+
+  .time-label {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .time-label strong {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .time-block--am .time-label strong { color: var(--accent-am); }
+  .time-block--lunch .time-label strong { color: var(--accent-lunch); }
+  .time-block--dinner .time-label strong { color: var(--accent-dinner); }
+  .time-block--bed .time-label strong { color: var(--accent-bed); }
+  .time-block--drink .time-label strong { color: var(--accent-drink); }
+  .time-block--device .time-label strong { color: var(--accent-device); }
+  .time-block--ferment .time-label strong { color: var(--accent-ferment); }
+
+  .time-label span {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .supplement-list {
+    padding: 1rem 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .supplement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .supplement-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .time-block--am .supplement-dot { background: var(--accent-am); }
+  .time-block--lunch .supplement-dot { background: var(--accent-lunch); }
+  .time-block--dinner .supplement-dot { background: var(--accent-dinner); }
+  .time-block--bed .supplement-dot { background: var(--accent-bed); }
+  .time-block--drink .supplement-dot { background: var(--accent-drink); }
+  .time-block--device .supplement-dot { background: var(--accent-device); }
+  .time-block--ferment .supplement-dot { background: var(--accent-ferment); }
+
+  .supplement-name {
+    font-weight: 500;
+  }
+
+  .supplement-form {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+
+  /* ── ROLE TAGS ── */
+  .role {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    margin-left: 4px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .role--thyroid { background: #e8e0f4; color: #5a3e8a; }
+  .role--biofilm { background: #fce8e4; color: #a63d20; }
+  .role--cofactor { background: #e4ecf5; color: #3a5a8a; }
+  .role--lymph { background: #e4f5ef; color: #2a6b54; }
+  .role--gut { background: #f2f5ec; color: #4a6b2e; }
+
+  /* ── TABLES ── */
+  .data-table {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data-table td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .tag--compete { background: #fce8e4; color: #a63d20; }
+  .tag--caution { background: #fcf3e4; color: #8a6b1e; }
+  .tag--ok { background: #e4f5ef; color: #2a6b54; }
+
+  /* ── NOTES ── */
+  .note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .note-card strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .note-card .warn {
+    color: var(--accent-am);
+    font-weight: 500;
+  }
+
+  /* ── CYCLE CALENDAR ── */
+  .cycle-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 0.5rem;
+    align-items: center;
+  }
+
+  .cycle-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    width: 55px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 8px;
+  }
+
+  .cycle-day {
+    flex: 1;
+    height: 28px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .cycle-day--on { background: #c4633a; color: #fff; }
+  .cycle-day--off { background: #e4f5ef; color: #2a6b54; }
+
+  .cycle-legend {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .cycle-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* ── DEVICE CARDS ── */
+  .device-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .device-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .device-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .device-card .device-model {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .device-card p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .device-card .protocol {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+  }
+
+  .device-card .protocol strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .device-safety {
+    font-size: 0.78rem;
+    color: var(--accent-am);
+    font-weight: 400;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── VITAMIN D SECTION ── */
+  .vitd-box {
+    background: linear-gradient(135deg, #fdf8ee 0%, #fef5e4 100%);
+    border: 1px solid #e8ddc4;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .vitd-box h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .vitd-box p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .vitd-box p:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 1.25rem 1rem 3rem; }
+    header h1 { font-size: 2.1rem; }
+    .time-header { padding: 0.85rem 1.1rem; }
+    .supplement-list { padding: 0.85rem 1.1rem 1rem; }
+    .data-table td:first-child { white-space: normal; }
+    .cycle-label { width: 42px; font-size: 0.68rem; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0.5rem; font-size: 0.85rem; }
+    .time-block, .device-card, .note-card { box-shadow: none; break-inside: avoid; }
+    .section-title { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Thyroid + Biofilm Protocol</h1>
+    <p class="subtitle">Supplement Schedule · Device Routine · Cycling Guide</p>
+    <p class="philosophy">Cofactor support and biofilm disruption to optimize thyroid function. Endogenous production over exogenous supplementation wherever possible — the minerals tune the machinery, the body does the rest.</p>
+  </header>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 1: SUPPLEMENT SCHEDULE         -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">01</span> Daily Supplement Schedule</h2>
+
+  <!-- MORNING -->
+  <div class="time-block time-block--am">
+    <div class="time-header">
+      <div class="time-icon">☀️</div>
+      <div class="time-label">
+        <strong>Morning</strong>
+        <span>With breakfast</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Zinc</span> <span class="role role--thyroid">THYROID</span> <br><span class="supplement-form">T4→T3 conversion cofactor · max separation from copper</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Lithium Orotate</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Low-dose OTC · max separation from magnesium</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">B-Complex</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Includes B1 · energizing, best taken early</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">BioSil</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">ch-OSA (choline-stabilized orthosilicic acid) · collagen support · no mineral conflicts</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAILY DRINK -->
+  <div class="time-block time-block--drink">
+    <div class="time-header">
+      <div class="time-icon">🥤</div>
+      <div class="time-label">
+        <strong>Daily Drink</strong>
+        <span>Morning with or after breakfast</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">NAC</span> <span class="role role--biofilm">BIOFILM</span> <br><span class="supplement-form">Breaks down extracellular polysaccharide matrix · glutathione precursor</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Aspirin</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Anti-inflammatory · easier on stomach with food</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Creatine</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">No need to cycle · continuous is fine</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Niacinamide</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">NAD+ precursor · metabolic support</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">L-Theanine</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Calming · pairs with morning caffeine if used</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Taurine</span> <span class="role role--thyroid">THYROID</span> <br><span class="supplement-form">Thyroid-relevant · bile acid conjugation · antioxidant</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNCH -->
+  <div class="time-block time-block--lunch">
+    <div class="time-header">
+      <div class="time-icon">🌿</div>
+      <div class="time-label">
+        <strong>Lunch</strong>
+        <span>With a meal containing fat</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Boron Glycinate</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Helps body retain magnesium · mineral bioavailability enhancer</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Selenium</span> <span class="role role--thyroid">THYROID</span> <br><span class="supplement-form">Deiodinase enzyme cofactor (T4→T3) · glutathione peroxidase · separated from copper</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Vitamin E</span> <span class="role role--cofactor">COFACTOR</span> <br><span class="supplement-form">Fat-soluble — take with dietary fat</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Oregano Oil</span> <span class="role role--biofilm">BIOFILM</span> <br><span class="supplement-form">Carvacrol · antimicrobial · CYCLE THIS — 2 hrs from zinc &amp; copper</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Black Seed Oil</span> <span class="role role--biofilm">BIOFILM</span> <br><span class="supplement-form">Thymoquinone · antimicrobial + anti-inflammatory · fat source aids vit E</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DINNER -->
+  <div class="time-block time-block--dinner">
+    <div class="time-header">
+      <div class="time-icon">🍽️</div>
+      <div class="time-label">
+        <strong>Dinner</strong>
+        <span>With evening meal</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Copper Glycinate</span> <span class="role role--thyroid">THYROID</span> <br><span class="supplement-form">Thyroid hormone metabolism · max separation from zinc &amp; selenium</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Clove Oil</span> <span class="role role--biofilm">BIOFILM</span> <br><span class="supplement-form">Eugenol · antimicrobial · CYCLE THIS — separated from oregano (both thin blood)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEDTIME -->
+  <div class="time-block time-block--bed">
+    <div class="time-header">
+      <div class="time-icon">🌙</div>
+      <div class="time-label">
+        <strong>Bedtime</strong>
+        <span>30 min before sleep</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Magnesium Threonate</span> <span class="role role--thyroid">THYROID</span> <br><span class="supplement-form">Crosses blood-brain barrier · thyroid cofactor · sleep &amp; cognition support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 2: CYCLING PROTOCOL            -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">02</span> Cycling Protocol</h2>
+
+  <div class="note-card">
+    <strong>Oregano oil + Clove oil</strong> are broad-spectrum antimicrobials that don't discriminate between pathogenic and commensal bacteria. Running them continuously is essentially running a low-grade antibiotic indefinitely. Cycle them together.
+  </div>
+
+  <div class="note-card" style="padding: 1.25rem;">
+    <strong style="display:block; margin-bottom: 0.75rem;">Suggested cycle: 2 weeks on / 1 week off</strong>
+    <div class="cycle-row">
+      <span class="cycle-label">Wk 1–2</span>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+      <div class="cycle-day cycle-day--on">ON</div>
+    </div>
+    <div class="cycle-row">
+      <span class="cycle-label">Wk 3</span>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+      <div class="cycle-day cycle-day--off">OFF</div>
+    </div>
+    <div class="cycle-legend">
+      <span><span class="cycle-legend-dot" style="background:#c4633a;"></span> Oregano + clove oil active</span>
+      <span><span class="cycle-legend-dot" style="background:#2a6b54;"></span> Off — prioritize fermented foods</span>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>NAC</strong> — keep continuous during active biofilm protocol. The concern about blunting beneficial ROS signaling is real but secondary while actively disrupting biofilms. Cycle off once the protocol has run its course (typically 2–3 months, then reassess).
+  </div>
+
+  <div class="note-card">
+    <strong>Creatine</strong> — no need to cycle. The old bodybuilding myth about cycling creatine has been debunked. Continuous use is safe long-term; muscles stay saturated.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 3: GUT RECOLONIZATION          -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">03</span> Gut Flora Recolonization</h2>
+
+  <div class="note-card">
+    Lean into fermented foods especially during oregano/clove <strong>off weeks</strong>, but maintain a baseline daily. Multiple fermented food sources hit different bacterial families — more effective than any single probiotic capsule.
+  </div>
+
+  <div class="time-block time-block--ferment">
+    <div class="time-header">
+      <div class="time-icon">🫙</div>
+      <div class="time-label">
+        <strong>Fermented Foods</strong>
+        <span>Daily baseline · heavier on off-weeks</span>
+      </div>
+    </div>
+    <div class="supplement-list">
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Natto</span> <span class="role role--gut">GUT</span> <span class="role role--biofilm">BIOFILM</span> <br><span class="supplement-form">Weekly · Bacillus subtilis (spore-forming probiotic) · nattokinase is also a fibrinolytic biofilm disruptor · note: another blood thinner</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Kefir / Yogurt</span> <span class="role role--gut">GUT</span> <br><span class="supplement-form">Daily · Lactobacillus + Bifidobacterium strains · kefir preferred (more diverse, includes yeasts)</span></div>
+      </div>
+      <div class="supplement-item">
+        <div class="supplement-dot"></div>
+        <div><span class="supplement-name">Nukazuke</span> <span class="role role--gut">GUT</span> <br><span class="supplement-form">Rice bran pickles · distinct Lactobacillus community from dairy ferments · nukadoko culture diversifies over time</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>Spore-based probiotic supplement?</strong> With natto already providing weekly Bacillus subtilis, a separate spore-based supplement is probably unnecessary. Your fermented food lineup covers more diversity than most capsules can match. Save your money unless the protocol isn't producing results.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 4: DEVICE ROUTINE              -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">04</span> Device Routine</h2>
+
+  <div class="device-grid">
+
+    <div class="device-card">
+      <h3>Vibration Plate + Kettlebell</h3>
+      <div class="device-model">LifePro Wave 3D · 44 lb kettlebell</div>
+      <p>3D oscillation mimics muscle contractions that pump lymph fluid. Adding goblet squats and resistance work makes it genuinely functional rather than passive.</p>
+      <div class="protocol">
+        <strong>Protocol:</strong> 10–15 min sessions · low-to-mid frequency (~15–30 Hz) · oscillation mode · knees soft · goblet squats, weight shifts, arm circles · deep diaphragmatic breathing<br>
+        <strong>Timing:</strong> Morning — hydrate well first. Do this before ultrasound work to mobilize fluid systemically.
+      </div>
+    </div>
+
+    <div class="device-card">
+      <h3>Therapeutic Ultrasound</h3>
+      <div class="device-model">TENS Pros US Pro 2000 2nd Edition</div>
+      <p>1 MHz therapeutic ultrasound creates deep tissue warming and increased microcirculation. Use after vibration plate when fluid is already moving.</p>
+      <div class="protocol">
+        <strong>Protocol:</strong> Plenty of gel · slow circular motion (never hold still) · 5–10 min per area · low intensity or pulsed mode to start · target neck, armpits, groin, or congested areas<br>
+        <strong>Frequency:</strong> 1–2× daily max when starting
+      </div>
+      <p class="device-safety">⚠ No-go zones: eyes, active tumors, pregnancy, open wounds, DVT, directly on carotid arteries. Keep the wand moving. Always use gel.</p>
+    </div>
+
+    <div class="device-card">
+      <h3>Infrared Heat Lamps</h3>
+      <div class="device-model">250W incandescent "chicken lamps" · full room replacement</div>
+      <p>Broadband infrared — mostly thermal. Warms tissues, dilates vessels, eliminates blue light at night. Not equivalent to targeted 660/850 nm LED panels for photobiomodulation, but effective for ambient circulation and relaxation.</p>
+      <div class="protocol">
+        <strong>Protocol:</strong> Keep bulbs 2–3 ft away · great during plate sessions or evening wind-down · use proper high-temperature rated fixtures<br>
+        <strong>Best use:</strong> Evening — double as blue-light elimination for circadian support
+      </div>
+      <p class="device-safety">⚠ Fire risk: secure fixtures, no flammable materials nearby, don't leave unattended. Room gets hot fast with all bulbs swapped.</p>
+    </div>
+
+  </div>
+
+  <div class="note-card" style="margin-top: 1rem;">
+    <strong>Suggested daily device flow:</strong> Morning → hydrate → 10–15 min vibration plate with kettlebell → targeted ultrasound on problem areas → Evening → relax under chicken lamps. Pair with deep belly breathing throughout.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 5: VITAMIN D                   -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">05</span> Vitamin D — Sun, Not Supplement</h2>
+
+  <div class="vitd-box">
+    <h3>Endogenous > Enteric</h3>
+    <p>Cutaneous vitamin D synthesis produces a full cascade of photoproducts beyond just D3 — lumisterol, tachysterol, and other intermediates that oral supplements completely bypass. UVB exposure also triggers nitric oxide release in the skin with independent vascular benefits.</p>
+    <p>Skin has its own 1-alpha-hydroxylase enzyme, enabling local paracrine vitamin D activity at the production site. Oral D goes straight to liver for first-pass metabolism instead — a fundamentally different pathway.</p>
+    <p><strong>Gloucester, MA latitude:</strong> Reliable UVB roughly May–September. Target midday sun exposure when the UVB-to-UVA ratio is most favorable. 15–20 min of direct skin exposure most days.</p>
+    <p><strong>Stack synergy:</strong> Selenium (glutathione peroxidase) and NAC (glutathione precursor) both provide UV oxidative protection — your supplement stack inadvertently supports safe sun exposure.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 6: KEY SEPARATIONS             -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">06</span> Key Mineral Separations</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Pair</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Zinc ↔ Copper</td>
+        <td>Compete for metallothionein; zinc blocks copper absorption</td>
+        <td><span class="tag tag--compete">COMPETE</span></td>
+      </tr>
+      <tr>
+        <td>Lithium ↔ Magnesium</td>
+        <td>Chemically similar; compete for transport mechanisms</td>
+        <td><span class="tag tag--compete">COMPETE</span></td>
+      </tr>
+      <tr>
+        <td>Selenium ↔ Copper</td>
+        <td>Selenium increases fecal copper losses</td>
+        <td><span class="tag tag--compete">COMPETE</span></td>
+      </tr>
+      <tr>
+        <td>Oregano Oil ↔ Minerals</td>
+        <td>Tannins inhibit zinc, copper, and iron uptake — 2 hr buffer</td>
+        <td><span class="tag tag--compete">COMPETE</span></td>
+      </tr>
+      <tr>
+        <td>Magnesium ↔ Copper</td>
+        <td>Mg can slightly reduce Cu absorption at high doses</td>
+        <td><span class="tag tag--caution">MINOR</span></td>
+      </tr>
+      <tr>
+        <td>Boron → Magnesium</td>
+        <td>Synergistic — boron helps body retain magnesium</td>
+        <td><span class="tag tag--ok">SYNERGY</span></td>
+      </tr>
+      <tr>
+        <td>Selenium + Sun</td>
+        <td>Glutathione peroxidase supports UV resilience</td>
+        <td><span class="tag tag--ok">SYNERGY</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 7: CAUTIONS                    -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">07</span> Cautions &amp; Notes</h2>
+
+  <div class="note-card">
+    <span class="warn">⚠ Blood-thinning stack:</span> Aspirin + oregano oil + clove oil + nattokinase (natto day) all have anticoagulant properties. Spread across the day and week, but be mindful before dental work, surgery, or if you notice easy bruising/bleeding. On natto day you're running four anticoagulants.
+  </div>
+
+  <div class="note-card">
+    <span class="warn">⚠ Lithium + Thyroid:</span> Even at low OTC doses, lithium orotate can mildly suppress thyroid function — well-documented at prescription doses, may have some effect at trace levels. Worth monitoring thyroid panels periodically given this is a thyroid-focused protocol.
+  </div>
+
+  <div class="note-card">
+    <strong>Oregano oil &amp; minerals:</strong> Keep at least 2 hours between oregano oil and any mineral supplement (zinc, copper, iron). The lunch timing slot provides this buffer naturally from AM zinc and PM copper.
+  </div>
+
+  <div class="note-card">
+    <strong>Biofilm protocol duration:</strong> This isn't meant to run forever. Most people run 2–3 months of active biofilm disruption then reassess. The antimicrobial oils cycle on/off, but the overall protocol should have an endpoint and evaluation.
+  </div>
+
+  <div class="note-card">
+    <strong>All supplements are OTC:</strong> Lithium orotate (low-dose), magnesium threonate, boron glycinate, copper glycinate, and standard zinc. No prescription interactions to manage, but the same spacing principles apply for optimal absorption.
+  </div>
+
+  <footer>
+    Not medical advice · Consult a healthcare provider before making changes<br>
+    Generated March 2026
+  </footer>
+
+</div>
+
+</body>
+</html>
