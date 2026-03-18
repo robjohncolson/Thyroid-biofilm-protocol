@@ -30,3 +30,7 @@ Seven numbered sections: (01) Daily Supplement Schedule, (02) Cycling Protocol, 
 - Print-friendly: has `@media print` styles
 - Mobile-responsive: has `@media (max-width: 520px)` breakpoint
 - When editing supplement entries, follow the existing `.supplement-item` template structure with dot, name, role tag, and form description
+
+## Code Style
+
+Write extremely easy to consume code. Optimize for how easy the code is to read. Make the code skimmable. Avoid cleverness. Use early returns.
