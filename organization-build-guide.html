@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplement Organization — Build Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --ink: #1a1612;
+    --ink-soft: #6b6156;
+    --ink-muted: #9e9488;
+    --border: #e0d8cc;
+    --accent-case: #5a4a3a;
+    --accent-case-bg: #f5f0e8;
+    --accent-powder: #7a5a6a;
+    --accent-powder-bg: #f7f0f4;
+    --accent-pill: #4a5a8a;
+    --accent-pill-bg: #eff1f7;
+    --accent-liquid: #2e6b5e;
+    --accent-liquid-bg: #eef7f4;
+    --accent-tool: #8b7a2f;
+    --accent-tool-bg: #faf8ee;
+    --accent-finish: #6b5a2e;
+    --accent-finish-bg: #f7f4eb;
+    --shadow: 0 1px 3px rgba(26,22,18,0.06), 0 6px 16px rgba(26,22,18,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 2.8rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  header .subtitle {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  header .philosophy {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ── BACK LINK ── */
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  .back-link:hover {
+    color: var(--ink-soft);
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-title:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  /* ── PRODUCT CARDS ── */
+  .product-card {
+    margin-bottom: 1.5rem;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .product-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .product-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .product-label {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-label strong {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .product-label span {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .product-body {
+    padding: 1rem 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .product-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .product-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .product-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .product-detail {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .product-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ── CATEGORY COLORS ── */
+  .cat--case .product-icon { background: var(--accent-case-bg); }
+  .cat--case .product-label strong { color: var(--accent-case); }
+  .cat--case .product-dot { background: var(--accent-case); }
+
+  .cat--powder .product-icon { background: var(--accent-powder-bg); }
+  .cat--powder .product-label strong { color: var(--accent-powder); }
+  .cat--powder .product-dot { background: var(--accent-powder); }
+
+  .cat--pill .product-icon { background: var(--accent-pill-bg); }
+  .cat--pill .product-label strong { color: var(--accent-pill); }
+  .cat--pill .product-dot { background: var(--accent-pill); }
+
+  .cat--liquid .product-icon { background: var(--accent-liquid-bg); }
+  .cat--liquid .product-label strong { color: var(--accent-liquid); }
+  .cat--liquid .product-dot { background: var(--accent-liquid); }
+
+  .cat--tool .product-icon { background: var(--accent-tool-bg); }
+  .cat--tool .product-label strong { color: var(--accent-tool); }
+  .cat--tool .product-dot { background: var(--accent-tool); }
+
+  .cat--finish .product-icon { background: var(--accent-finish-bg); }
+  .cat--finish .product-label strong { color: var(--accent-finish); }
+  .cat--finish .product-dot { background: var(--accent-finish); }
+
+  /* ── ASIN TAG ── */
+  .asin {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 6px;
+    margin-left: 0.4rem;
+  }
+
+  /* ── PRICE TAG ── */
+  .price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #5a6b3e;
+    background: #f2f5ec;
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-left: 0.4rem;
+  }
+
+  /* ── NOTE CARDS ── */
+  .note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .note-card strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .note-card .warn {
+    color: var(--accent-case);
+    font-weight: 500;
+  }
+
+  /* ── SHOPPING LIST TABLE ── */
+  .shop-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .shop-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .shop-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .shop-table tr:last-child td {
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+  }
+
+  .shop-table .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  /* ── LAYOUT BOX ── */
+  .layout-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .layout-box h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .layout-box p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .layout-box p:last-child { margin-bottom: 0; }
+
+  .layout-dims {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 1.25rem 1rem 3rem; }
+    header h1 { font-size: 2.1rem; }
+    .product-header { padding: 0.85rem 1.1rem; }
+    .product-body { padding: 0.85rem 1.1rem 1rem; }
+    .shop-table { font-size: 0.78rem; }
+    .shop-table td, .shop-table th { padding: 0.45rem 0.5rem; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0.5rem; font-size: 0.85rem; }
+    .product-card, .note-card, .layout-box { box-shadow: none; break-inside: avoid; }
+    .section-title { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <a href="thyroid-biofilm-protocol.html" class="back-link">&larr; Back to Protocol</a>
+
+  <header>
+    <h1>Supplement Briefcase</h1>
+    <p class="subtitle">Portable Organization Build Guide</p>
+    <p class="philosophy">Everything in one IP67 hard case — 9 powders, 4 liquids, 14 pills, scale, scoops, syringes. Grab it, toss it anywhere, dose in under 5 minutes.</p>
+  </header>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 1: THE CASE                    -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">01</span> The Case</h2>
+
+  <div class="product-card cat--case">
+    <div class="product-header">
+      <div class="product-icon">🧳</div>
+      <div class="product-label">
+        <strong>MEIJIA 18.5" IP67 Hard Case</strong>
+        <span>Primary pick &middot; ~$55&ndash;75</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div><span class="product-name">ASIN</span> <span class="asin">B07S3NFQ97</span><br><span class="product-desc">IP67 waterproof &amp; dustproof. Pick-and-pluck foam included. Double-throw latches, padlock holes, pressure equalization valve. Available in orange, black, army green, desert tan.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div><span class="product-name">Internal dimensions</span><br><span class="product-detail">16.75" &times; 11.18" &times; 6.12" (base 4.31" + lid 1.81")</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div><span class="product-name">Why this one</span><br><span class="product-desc">Best price-to-performance. IP67 is overkill for supplements but ideal for protecting hygroscopic powders. Documented depth split makes layout planning easy.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>Alternatives:</strong> Condition 1 Model #801 (B004N09OEG, ~$110&ndash;140, made in USA, optional lid organizer) or Apache 4800 equivalent (B0868RJDZ6, ~$75&ndash;110, widest footprint at 17.9" &times; 12.9", IP65 only).
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 2: POWDER JARS                 -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">02</span> Powder Jars</h2>
+
+  <div class="product-card cat--powder">
+    <div class="product-header">
+      <div class="product-icon">🫙</div>
+      <div class="product-label">
+        <strong>Cornucopia Amber Jar Combo</strong>
+        <span>12 jars &middot; 3 sizes &middot; ~$16&ndash;20</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div><span class="product-name">ASIN</span> <span class="asin">B0793YXH8V</span><br><span class="product-desc">4&times; 1oz + 4&times; 2oz + 4&times; 4oz amber glass. BPA-free screw-top lids with foam liners for airtight seal. UV protection. 9 jars needed, 3 spares.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Jar assignments</span><br>
+          <span class="product-desc">
+            <strong>4 oz</strong> (2.6" &times; 2.5") &mdash; Creatine 5g, Taurine 2g<br>
+            <strong>2 oz</strong> (1.9" &times; 2.12") &mdash; NAC 1.6g, Aspirin 1g, Niacinamide 500mg, Cal. Pantothenate 500mg<br>
+            <strong>1 oz</strong> (1.6" &times; 2.0") &mdash; Benfotiamine 150mg, Biotin 10mg, Potassium Citrate 99mg
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>NAC upgrade option:</strong> ComSaf Wire-Bail Clamp 4oz Jars (B0CM6KHKRN, 6-pack, ~$14) &mdash; wire-bail + silicone gasket creates a superior mechanical seal for your most moisture-sensitive powder.
+  </div>
+
+  <div class="note-card">
+    <strong>Prefer clear glass?</strong> Buy separately: 4oz clear (B07L9H12F7, ~$15), 2oz clear (B018SFOZYA, ~$14), 1oz clear (B072KTRDTD, ~$8).
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 3: PILL ORGANIZER              -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">03</span> Pill Organizer</h2>
+
+  <div class="product-card cat--pill">
+    <div class="product-header">
+      <div class="product-icon">💊</div>
+      <div class="product-label">
+        <strong>Fullicon XXL Weekly, 4&times;/Day</strong>
+        <span>28 compartments &middot; ~$10&ndash;15</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div><span class="product-name">ASIN</span> <span class="asin">B08VNKXK85</span><br><span class="product-desc">10.2" &times; 7.32" &times; 1.47". Each compartment holds 12 fish oil capsules or 20 standard capsules. Seven removable daily trays. BPA-free food-grade PP. Double-latch system.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Slot loading</span><br>
+          <span class="product-desc">
+            <strong>AM (8):</strong> Zinc, Lithium Orotate, Thiamax TTFD, R5P, P5P, Methyl Folate, Adeno B12 lozenge, BioSil<br>
+            <strong>Lunch (3):</strong> Boron Glycinate, Selenium, Vitamin E softgel<br>
+            <strong>Dinner (1):</strong> Copper Glycinate &mdash; deliberately isolated<br>
+            <strong>Bed (2+):</strong> Magnesium Threonate (multiple caps), L-Theanine
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>Alternatives:</strong> AUVON Monster XL (B09R456W8B, ~$12&ndash;16, deeper compartments at 1.18") or BUG HULL XL (B08ZHHKCRV, ~$8&ndash;12, most compact at 8" &times; 4.4"). Avoid non-XL versions &mdash; compartments too small.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 4: LIQUID BOTTLES              -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">04</span> Liquid Bottles</h2>
+
+  <div class="product-card cat--liquid">
+    <div class="product-header">
+      <div class="product-icon">🧴</div>
+      <div class="product-label">
+        <strong>Amber Glass Bottles</strong>
+        <span>Two sets for four liquids</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Vivaplex 2oz Boston Round, 12-pk</span> <span class="asin">B06Y61Y2PD</span> <span class="price">~$10&ndash;12</span><br>
+          <span class="product-desc">1.5" dia &times; 4.5" tall. PP caps with poly cone liners (DMSO-safe). Use one for <strong>Black Seed Oil</strong> (60mL = 12 days at 5mL/day) and one for <strong>DMSO</strong> (ample for weekend use at 2.5mL).</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">DropperStop 15mL Dropper Bottles, 6-pk</span> <span class="asin">B071S7MB9W</span> <span class="price">~$8&ndash;10</span><br>
+          <span class="product-desc">0.9" dia &times; 3.2" tall. All-glass dropper pipettes. 15mL is ample for <strong>Oregano Oil</strong> and <strong>Clove Bud EO</strong> dosed in drops.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <span class="warn">Height note:</span> The 2oz bottles (4.5" tall) slightly exceed the case's 4.31" base depth. Lay them on their sides in carved foam channels &mdash; they're round and stable horizontally.
+  </div>
+
+  <div class="note-card">
+    <span class="warn">DMSO safety:</span> All bottles are amber glass with PP caps (both DMSO-inert). Never store DMSO in PVC, PET, polystyrene, or polycarbonate. Use nitrile gloves if needed &mdash; never latex. Do not refrigerate (freezes at 65&deg;F).
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 5: MEASURING TOOLS             -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">05</span> Measuring Tools</h2>
+
+  <div class="product-card cat--tool">
+    <div class="product-header">
+      <div class="product-icon">⚖️</div>
+      <div class="product-label">
+        <strong>Scale, Scoops &amp; Syringes</strong>
+        <span>Precision dosing from 10mg to 5g</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Fuzion 50g/0.001g Scale, 9-in-1</span> <span class="asin">B0D1VF1CF3</span> <span class="price">~$18&ndash;22</span><br>
+          <span class="product-desc">1mg resolution, &plusmn;0.003g accuracy. 50g capacity handles a full creatine dose. Includes calibration weight, tray, tweezers, brush, spoon, and carry case. ~4.5" &times; 3.5" &times; 1.5".</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Extrakt Manufaktur 7-Piece Micro Scoops</span> <span class="asin">B082ZMLJHS</span> <span class="price">~$12&ndash;16</span><br>
+          <span class="product-desc">Color-coded PP: 6mg (black), 10mg, 15mg, 25mg, 100mg, 200mg, 500mg, 1g (white). Long handles fit into jars. Black ~10mg for biotin, white 100mg for potassium citrate.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Sowaka 4-Piece Scoop Set</span> <span class="asin">B095PBZZ7Y</span> <span class="price">~$5&ndash;8</span><br>
+          <span class="product-desc">1g, 3g, 5g, 10g scoops. Food-grade PP. The 5g scoop is perfect for creatine, 2&times;1g for taurine. Calibrate all scoops against the scale when starting a new powder.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">UltiCare PP Oral Syringes</span><br>
+          <span class="product-desc">
+            5mL (B0BL9LJKMC, 60-ct, ~$12&ndash;16) &mdash; for black seed oil<br>
+            3mL (B0BL94GDKP, 100-ct, ~$14&ndash;18) &mdash; for DMSO 2.5mL doses<br>
+            Confirmed polypropylene (DMSO-resistant). Oral-tip, no needle attachment. Keep 1&ndash;2 of each in the case.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>Calibration workflow:</strong> When opening a new powder, weigh 3 level scoops on the scale, average the results, and note the weight on a card taped to the jar. After that, daily dosing is scoop-and-go &mdash; the scale only comes out for verification or new batches.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 6: FINISHING TOUCHES           -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">06</span> Finishing Touches</h2>
+
+  <div class="product-card cat--finish">
+    <div class="product-header">
+      <div class="product-icon">🏷️</div>
+      <div class="product-label">
+        <strong>Labels, Desiccants &amp; Extras</strong>
+        <span>The details that prevent mistakes</span>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Dry &amp; Dry 1g Indicating Desiccant, 50-pk</span> <span class="asin">B07FB4Z23T</span> <span class="price">~$8&ndash;10</span><br>
+          <span class="product-desc">0.8" &times; 1.6" per packet. Orange beads turn dark green when saturated. FDA-compliant, cobalt chloride-free. Rechargeable at 200&ndash;250&deg;F. One per jar, especially critical for NAC.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Waterproof Vinyl Labels, 2" &times; 1"</span> <span class="price">~$6&ndash;8</span><br>
+          <span class="product-desc">500-ct roll. Writable with Sharpie, strong adhesive, removes without residue. Fits jar sides &mdash; write supplement name + daily dose.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">FINDAT 10-Color 1" Dot Stickers</span> <span class="asin">B0DNFHSLVQ</span> <span class="price">~$6&ndash;7</span><br>
+          <span class="product-desc">350-ct. Unique color dot on each jar lid for instant visual ID &mdash; critical when nine jars contain identical white powders.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">KongNai Collapsible Silicone Funnel, 4-pk</span> <span class="asin">B0796RL27B</span> <span class="price">~$6&ndash;8</span><br>
+          <span class="product-desc">Collapses flat for storage. Food-grade silicone. Clean transfer into narrow jar mouths.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">VELCRO ONE-WRAP Cable Ties, 5-ct</span> <span class="asin">B00144CABS</span> <span class="price">~$4&ndash;6</span><br>
+          <span class="product-desc">8" reusable straps. Bundle scoops, secure the scale, strap jar groups in the case.</span>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-dot"></div>
+        <div>
+          <span class="product-name">Scotch Self-Seal Laminating Pouches, 4" &times; 6"</span> <span class="asin">B00004TS5V</span> <span class="price">~$5</span><br>
+          <span class="product-desc">5-pk, no machine needed. Laminate a dosage reference card &mdash; spill-proof, tear-proof, tucks into the lid foam.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 7: CASE LAYOUT                 -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">07</span> Case Layout</h2>
+
+  <div class="layout-box">
+    <h3>Internal Fit Analysis</h3>
+    <p>The MEIJIA provides <strong>187 sq in</strong> of base footprint. Total item footprint is ~140 sq in &mdash; a <strong>75% fill ratio</strong> with breathing room for foam walls and easy access.</p>
+    <div class="layout-dims">
+      <strong>Base layer (4.31" deep, pick-and-pluck foam):</strong><br>
+      Zone A &mdash; Pill organizer flat against one wall (10.2" &times; 7.32" &times; 1.47")<br>
+      Zone B &mdash; 9 jars beside it (6.55" &times; 11.18" strip), all standing upright (1.6"&ndash;2.6" tall)<br>
+      Zone C &mdash; Scale in carry case + 2 Boston rounds on their sides + 2 dropper bottles upright (10.2" &times; 3.86" strip)<br><br>
+      <strong>Lid layer (1.81" deep):</strong><br>
+      Flat items &mdash; scoops, syringes, funnel, velcro straps, laminated reference card, spare desiccants
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>Three build tips:</strong> (1) Carve pick-and-pluck foam for all standing items in the base; use lid foam for flat items. (2) Lay the 2oz amber bottles on their sides &mdash; they're 0.2" too tall to stand but fit perfectly in horizontal foam channels. (3) Calibrate every scoop against the scale before trusting volume-based doses.
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SECTION 8: SHOPPING LIST               -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <h2 class="section-title"><span class="section-number">08</span> Shopping List</h2>
+
+  <table class="shop-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th>ASIN</th>
+        <th>Est.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>MEIJIA IP67 Hard Case, 18.5"</td>
+        <td class="mono">B07S3NFQ97</td>
+        <td>$55&ndash;75</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Cornucopia Amber Jar Combo (1/2/4oz)</td>
+        <td class="mono">B0793YXH8V</td>
+        <td>$16&ndash;20</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Fullicon XXL Pill Organizer, 4&times;/day</td>
+        <td class="mono">B08VNKXK85</td>
+        <td>$10&ndash;15</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Vivaplex 2oz Amber Boston Rounds, 12-pk</td>
+        <td class="mono">B06Y61Y2PD</td>
+        <td>$10&ndash;12</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>DropperStop 15mL Dropper Bottles, 6-pk</td>
+        <td class="mono">B071S7MB9W</td>
+        <td>$8&ndash;10</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Fuzion 50g/0.001g Scale, 9-in-1</td>
+        <td class="mono">B0D1VF1CF3</td>
+        <td>$18&ndash;22</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Extrakt Manufaktur 7-Piece Micro Scoops</td>
+        <td class="mono">B082ZMLJHS</td>
+        <td>$12&ndash;16</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Sowaka 4-Piece Scoop Set (1g&ndash;10g)</td>
+        <td class="mono">B095PBZZ7Y</td>
+        <td>$5&ndash;8</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>UltiCare 5mL Oral Syringes, PP, 60-ct</td>
+        <td class="mono">B0BL9LJKMC</td>
+        <td>$12&ndash;16</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>UltiCare 3mL Oral Syringes, PP, 100-ct</td>
+        <td class="mono">B0BL94GDKP</td>
+        <td>$14&ndash;18</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>Dry &amp; Dry 1g Indicating Desiccant, 50-pk</td>
+        <td class="mono">B07FB4Z23T</td>
+        <td>$8&ndash;10</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Waterproof Vinyl Labels, 2" &times; 1", 500-ct</td>
+        <td class="mono">&mdash;</td>
+        <td>$6&ndash;8</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>FINDAT 10-Color 1" Dot Stickers, 350-ct</td>
+        <td class="mono">B0DNFHSLVQ</td>
+        <td>$6&ndash;7</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td>KongNai Collapsible Funnel, 4-pk</td>
+        <td class="mono">B0796RL27B</td>
+        <td>$6&ndash;8</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td>VELCRO ONE-WRAP Cable Ties, 5-ct</td>
+        <td class="mono">B00144CABS</td>
+        <td>$4&ndash;6</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td>Scotch Self-Seal Laminating Pouches, 5-pk</td>
+        <td class="mono">B00004TS5V</td>
+        <td>$5</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>Estimated Total</td>
+        <td></td>
+        <td>$195&ndash;257</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-card" style="margin-top: 1rem;">
+    <strong>Weekly prep ritual (~20 min Sunday):</strong> Pills first &mdash; fill the Fullicon AM&rarr;Lunch&rarr;Dinner&rarr;Bed, one supplement across all 7 days before moving to the next. Powders are measured fresh each morning (NAC is too hygroscopic to pre-portion). Open NAC jar, scoop, close immediately. Work through jars left-to-right with dedicated scoops. Close each jar promptly.
+  </div>
+
+  <footer>
+    <div style="margin-bottom: 1rem;">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Frobjohncolson.github.io%2FThyroid-biofilm-protocol%2Forganization-build-guide.html" alt="QR code to open on phone" width="120" height="120" style="border-radius: 8px;">
+      <div style="margin-top: 0.4rem; font-size: 0.7rem;">Scan to open on phone</div>
+    </div>
+    Companion page to <a href="thyroid-biofilm-protocol.html" style="color: var(--ink-muted);">Thyroid + Biofilm Protocol</a><br>
+    Not medical advice &middot; Product recommendations are not sponsored<br>
+    Generated April 2026
+  </footer>
+
+</div>
+
+</body>
+</html>
